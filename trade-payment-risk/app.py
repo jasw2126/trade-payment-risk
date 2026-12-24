@@ -26,18 +26,44 @@ def load():
     p["completed"] = 1 - p.failed
     return p
 
-NAVY, BLUE, CYAN, RED, GREY = "#051C2C", "#2251FF", "#00A9F4", "#D64550", "#B8C2CC"
-SCALE = [[0,"#2E9E73"],[0.5,"#F2B134"],[1,RED]]
+BG, INK, DIM, LINE, HOT = "#0B0B0C", "#ECEAE4", "#77756F", "#2A2A2C", "#FF4D2E"
+SCALE = [[0,"#4A4A4E"],[0.5,"#ECEAE4"],[1,HOT]]
 POS = {"US":(38,-97),"GB":(54,-2),"DE":(51,10),"SG":(1.3,104),"JP":(36,138),"IN":(22,79),"CN":(35,104),"AE":(24,54),
        "HK":(22.3,114),"BR":(-10,-53),"MX":(23,-102),"ZA":(-29,24),"ID":(-2,118),"TR":(39,35),"NG":(9,8)}
-st.markdown("""<style>
-.block-container{padding-top:3rem;max-width:1400px}
-.hero{background:linear-gradient(110deg,#051C2C 55%,#123A8C);color:#fff;padding:26px 30px;border-bottom:4px solid #00A9F4}
-.hero h1{font-family:Georgia,serif;font-size:2rem;color:#fff;margin:0;padding:0}
-.hero p{margin:6px 0 0;color:#C9D6E3}
-h3{font-family:Georgia,serif;color:#051C2C}
-[data-testid="stMetric"]{background:#fff;border-top:3px solid #051C2C}
+FONT = "@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500&display=swap');"
+st.markdown(f"""<style>{FONT}
+.stApp{{background:{BG}}} .block-container{{padding-top:3rem;max-width:1400px}}
+html,body,p,label{{font-family:'Space Grotesk',sans-serif}}
+h2,h3{{font-family:'Syne',sans-serif!important;border-top:1px solid {LINE};padding-top:18px!important}}
+[data-testid="stMetric"]{{border-top:1px solid {INK};padding-top:10px}}
+[data-testid="stMetricValue"]{{font-family:'Syne',sans-serif}}
 </style>""", unsafe_allow_html=True)
+
+HERO = """<style>__FONT__
+body{margin:0;background:#0B0B0C;color:#ECEAE4;font-family:'Space Grotesk',sans-serif}
+.g{display:grid;grid-template-columns:1fr 2fr 1fr;border:1px solid #2A2A2C;height:478px}
+.c{padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+h1{font:800 34px/1.05 'Syne',sans-serif;margin:0} b{font:800 40px 'Syne',sans-serif;display:block}
+small{color:#9a9890;font-size:13px} .m{position:relative;border-left:1px solid #2A2A2C;border-right:1px solid #2A2A2C;overflow:hidden}
+.n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 190px 'Syne',sans-serif;color:#1D1D1F}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+@media(max-width:700px){.g{grid-template-columns:1fr 1fr}.m{display:none}}
+</style><div class="g"><div class="c"><h1>Money in motion</h1><small>Global trade payments: delay, failure and risk.<br>Synthetic data.</small>
+<div><b>__COUNT__</b><small>payments analysed</small></div></div>
+<div class="m"><div class="n">__RATE__</div><canvas id="v"></canvas></div>
+<div class="c"><div><b>$__VALUE__ bn</b><small>total value</small></div><div><b style="color:#FF4D2E">$__LATE__ bn</b>
+<small>failed or late</small></div><small>Centre figure: share of completed payments that missed SLA. Drag the sphere.</small></div></div>
+<script>
+const v=document.getElementById('v'),x=v.getContext('2d');let a=0,t=.35,d=null;
+const P=[...Array(900)].map((_,i)=>{const y=1-2*(i+.5)/900,r=Math.sqrt(1-y*y),f=i*2.39996;return[Math.cos(f)*r,y,Math.sin(f)*r]});
+v.onpointerdown=e=>d=[e.clientX,e.clientY];window.onpointerup=()=>d=null;
+v.onpointermove=e=>{if(d){a+=(e.clientX-d[0])/150;t+=(e.clientY-d[1])/150;d=[e.clientX,e.clientY]}};
+function draw(){const w=v.width=v.clientWidth,h=v.height=v.clientHeight,R=Math.min(w,h)*.4;if(!d)a+=.004;
+P.forEach((p,i)=>{const X=p[0]*Math.cos(a)+p[2]*Math.sin(a),Z=p[2]*Math.cos(a)-p[0]*Math.sin(a),
+Y=p[1]*Math.cos(t)-Z*Math.sin(t),D=p[1]*Math.sin(t)+Z*Math.cos(t),k=(D+2)/3;
+x.globalAlpha=.15+.85*k*k;x.fillStyle=i%7?'#ECEAE4':'#FF4D2E';x.beginPath();x.arc(w/2+X*R,h/2+Y*R,.6+2*k,0,7);x.fill()});
+requestAnimationFrame(draw)}draw();
+</script>"""
 
 def summarise(d, col):
     g = d.groupby(col).agg(payments=("payment_id","size"), value=("amount_usd","sum"), failed=("failed","sum"),
@@ -50,9 +76,19 @@ def breach(d):
     return 100*d.delayed.sum()/d.completed.sum() if d.completed.sum() else 0
 
 def show(fig, height=430, **kw):
-    fig.update_layout(height=height, margin=dict(l=0, r=0, t=30, b=0), paper_bgcolor="rgba(0,0,0,0)",
-                      font=dict(color=NAVY), legend_title_text="")
-    return st.plotly_chart(fig, **kw)
+    fig.update_layout(height=height, margin=dict(l=10, r=40, t=10, b=10), paper_bgcolor=BG, plot_bgcolor=BG,
+                      font=dict(color=INK, family="Space Grotesk"), legend_title_text="")
+    fig.update_xaxes(gridcolor=LINE, automargin=True, zeroline=False)
+    fig.update_yaxes(gridcolor=LINE, automargin=True, zeroline=False)
+    return st.plotly_chart(fig, theme=None, **kw)
+
+def ranked(d, col, **kw):
+    g = summarise(d, col).sort_values("breach")
+    colours = [HOT if v > breach(d) else "#55555A" for v in g.breach]
+    fig = go.Figure(go.Bar(x=g.breach, y=g[col], orientation="h", marker_color=colours, customdata=g[col],
+                           text=[f"{v:.1f}%" for v in g.breach], textposition="outside", cliponaxis=False))
+    fig.update_xaxes(visible=False)
+    return show(fig, max(280, 32*len(g)+40), **kw)
 
 data = load()
 by = data.groupby("customer_id")
@@ -76,55 +112,52 @@ if df.empty:
     st.stop()
 
 late = df[(df.failed == 1) | (df.delayed == 1)]
-st.markdown(f"""<div class="hero"><h1>${late.amount_usd.sum()/1e9:.2f} bn of ${df.amount_usd.sum()/1e9:.2f} bn
-in payments failed or arrived late</h1><p>Global trade payments: performance, risk and improvement priorities.
-Synthetic data for demonstration.</p></div>""", unsafe_allow_html=True)
-
-monthly = summarise(df.assign(month=df.initiated_at.dt.strftime("%Y-%m")), "month")
-cards = [("Payments", f"{len(df):,}", monthly.payments), ("Value", f"${df.amount_usd.sum()/1e9:.2f} bn", monthly.value),
-         ("SLA breach rate", f"{breach(df):.2f}%", monthly.breach), ("Failure rate", f"{100*df.failed.mean():.2f}%", monthly.failure),
-         ("Anomaly alerts", f"{int(df.is_flagged.sum()):,}", None)]
-for col, (label, value, trend) in zip(st.columns(5), cards):
-    col.metric(label, value, chart_data=None if trend is None else trend.fillna(0).tolist(), border=True)
+hero = HERO
+for key, val in {"__FONT__":FONT, "__COUNT__":f"{len(df):,}", "__RATE__":f"{breach(df):.0f}%",
+                 "__VALUE__":f"{df.amount_usd.sum()/1e9:.2f}", "__LATE__":f"{late.amount_usd.sum()/1e9:.2f}"}.items():
+    hero = hero.replace(key, val)
+if hasattr(st, "iframe"):
+    st.iframe(hero, height=482)
+else:
+    st.components.v1.html(hero, height=482)
 
 page = st.radio("View", ["Executive briefing","3D global flows","3D risk lab","What-if simulator","Investigations"],
                 horizontal=True, label_visibility="collapsed")
 
 if page == "Executive briefing":
-    reasons = df[df.failed == 1].failure_reason.value_counts()
     manual, auto = df[df.stp_flag == 0], df[df.stp_flag == 1]
-    a, b = st.columns([3, 2])
+    for col, (label, value) in zip(st.columns(4), [("SLA breach, manual", f"{breach(manual):.1f}%"),
+            ("SLA breach, straight-through", f"{breach(auto):.1f}%"), ("Failure rate", f"{100*df.failed.mean():.2f}%"),
+            ("Anomaly alerts", f"{int(df.is_flagged.sum()):,}")]):
+        col.metric(label, value)
+    a, b = st.columns([3, 2], gap="large")
     with a:
-        st.subheader(f"Manual handling: {breach(manual):.0f}% breach SLA, straight-through: {breach(auto):.0f}%")
-        flow = df.assign(route=df.stp_flag.map({1:"Straight-through",0:"Manual"}),
-                         outcome="On time").copy()
-        flow.loc[flow.delayed == 1, "outcome"] = "Late"
-        flow.loc[flow.failed == 1, "outcome"] = "Failed"
-        show(px.parallel_categories(flow, dimensions=["payment_type","route","outcome"], color=flow.failed + flow.delayed,
-             color_continuous_scale=[BLUE, RED], labels=dict(payment_type="Payment type", route="Route", outcome="Outcome"))
-             .update_layout(coloraxis_showscale=False).update_traces(line_shape="hspline"))
+        st.subheader("Where payments run late")
+        st.caption("SLA breach rate by destination. Orange is above average. Click a bar to drill down.")
+        event = ranked(df, "country", on_select="rerun", selection_mode="points", key="dest")
     with b:
-        st.subheader(f"{reasons.index[0]} leads failures" if len(reasons) else "No failures in this selection")
-        if len(reasons):
-            show(px.sunburst(df[df.failed == 1], path=["failure_reason","payment_type"], color_discrete_sequence=[NAVY,BLUE,CYAN,GREY]))
-    g = summarise(df, "country")
-    st.subheader("Where to act first: click a bubble to drill down")
-    fig = px.scatter(g, x="failure", y="breach", size="value", color="breach", text="country", custom_data=["country"],
-                     color_continuous_scale=SCALE, size_max=55, labels=dict(failure="Failure rate %", breach="SLA breach %"))
-    fig.add_vline(x=100*df.failed.mean(), line_dash="dot")
-    fig.add_hline(y=breach(df), line_dash="dot")
-    fig.update_traces(textposition="top center")
-    event = show(fig, 500, on_select="rerun", selection_mode="points", key="bubble")
+        st.subheader("Why payments fail")
+        r = df[df.failed == 1].failure_reason.value_counts().sort_values()
+        if len(r):
+            labels = r.index.str.replace("Compliance / sanctions screening hold rejected", "Compliance rejection")
+            fig = go.Figure(go.Bar(x=r.values, y=labels, orientation="h", marker_color=INK,
+                                   text=r.values, textposition="outside", cliponaxis=False))
+            fig.update_xaxes(visible=False)
+            show(fig, 320)
+        else:
+            st.write("No failures in this selection.")
     if event and event.selection.points:
-        name = event.selection.points[0]["customdata"][0]
+        name = event.selection.points[0]["y"]
         d = df[df.country == name]
-        st.markdown(f"**{name}:** {len(d):,} payments, ${d.amount_usd.sum()/1e6:,.0f} m, {breach(d):.1f}% breaches")
-        x, y = st.columns(2)
-        for col, key, title in [(x,"industry","SLA breach % by industry"), (y,"payment_type","SLA breach % by payment type")]:
-            with col:
-                st.write(title)
-                show(px.bar(summarise(d, key).sort_values("breach"), x="breach", y=key, orientation="h",
-                            hover_data=["payments"], color_discrete_sequence=[BLUE]).update_layout(yaxis_title=None), 320)
+        st.subheader(f"{name}: {len(d):,} payments, ${d.amount_usd.sum()/1e6:,.0f} m")
+        x, y = st.columns(2, gap="large")
+        with x: ranked(d, "industry")
+        with y: ranked(d, "payment_type")
+    st.subheader("Value over time")
+    m = summarise(df.assign(month=df.initiated_at.dt.strftime("%Y-%m")), "month")
+    fig = go.Figure(go.Scatter(x=m.month, y=m.value, fill="tozeroy", line=dict(color=HOT, width=2, shape="spline"),
+                               fillcolor="rgba(255,77,46,.12)"))
+    show(fig, 300)
 
 elif page == "3D global flows":
     st.subheader("Payment corridors on a rotating globe")
@@ -133,22 +166,22 @@ elif page == "3D global flows":
     fig = go.Figure()
     for r in c.itertuples():
         (la1, lo1), (la2, lo2) = POS[r.origin_country], POS[r.destination_country]
-        colour = RED if r.breach > 18 else "#F2B134" if r.breach > 12 else "#2EE59D"
+        colour = HOT if r.breach > 18 else INK if r.breach > 12 else "#6E6E74"
         fig.add_trace(go.Scattergeo(lat=[la1,la2], lon=[lo1,lo2], mode="lines", line=dict(color=colour, width=1+5*r.value/c.value.max()),
             hoverinfo="text", text=f"{r.origin_country} to {r.destination_country}: ${r.value/1e6:,.0f} m, {r.breach:.1f}% breach",
             showlegend=False))
     fig.add_trace(go.Scattergeo(lat=[v[0] for v in POS.values()], lon=[v[1] for v in POS.values()], text=list(POS),
-        mode="markers+text", textposition="top center", textfont=dict(color="white"),
-        marker=dict(size=8, color=CYAN), showlegend=False))
+        mode="markers+text", textposition="top center", textfont=dict(color=INK),
+        marker=dict(size=7, color=HOT), showlegend=False))
     fig.update_geos(projection_type="orthographic", projection_rotation=dict(lon=70, lat=20), showland=True,
-                    landcolor="#16385C", showocean=True, oceancolor=NAVY, showcountries=True, countrycolor="#3C5F85",
+                    landcolor="#1B1B1E", showocean=True, oceancolor=BG, showcountries=True, countrycolor="#45454A",
                     bgcolor="rgba(0,0,0,0)")
     fig.frames = [go.Frame(layout=dict(geo=dict(projection=dict(rotation=dict(lon=(70+a) % 360, lat=20))))) for a in range(0,361,6)]
     fig.update_layout(updatemenus=[dict(type="buttons", x=0, y=1, buttons=[
         dict(label="Rotate", method="animate", args=[None, dict(frame=dict(duration=80, redraw=True), fromcurrent=True)]),
         dict(label="Pause", method="animate", args=[[None], dict(mode="immediate", frame=dict(duration=0))])])])
     show(fig, 680)
-    st.caption("Drag to spin. Green: breach up to 12%. Amber: 12 to 18%. Red: above 18%.")
+    st.caption("Drag to spin. Grey: breach up to 12%. White: 12 to 18%. Orange: above 18%.")
 
 elif page == "3D risk lab":
     a, b = st.columns(2)
@@ -184,7 +217,7 @@ elif page == "What-if simulator":
     fig = go.Figure(go.Waterfall(x=["Late today","Straight-through","Earlier cut-off","Estimated late"],
         measure=["absolute","relative","relative","total"], y=[now, -s1, -s2, 0],
         text=[f"{v:,.0f}" for v in [now, -s1, -s2, now-s1-s2]], textposition="outside",
-        decreasing=dict(marker_color="#2E9E73"), totals=dict(marker_color=BLUE), increasing=dict(marker_color=NAVY)))
+        decreasing=dict(marker_color=INK), totals=dict(marker_color=HOT), increasing=dict(marker_color="#55555A")))
     show(fig, 480)
     st.info(f"Estimated reduction: {s1+s2:,.0f} late payments ({(s1+s2)/max(now,1):.1%}). Directional only: it uses observed "
             "differences, not proven causes, and the two effects can overlap.")
@@ -197,7 +230,7 @@ else:
     sample = pd.concat([df[df.is_flagged == 0].sample(min(2500, int((df.is_flagged == 0).sum())), random_state=1), q])
     sample = sample.assign(group=sample.payment_id.isin(q.payment_id).map({True:"Alert", False:"Other"}))
     fig = px.scatter_3d(sample, x="hour", y="dest_share", z="times_usual", color="group", log_z=True, opacity=0.7,
-        hover_name="payment_id", hover_data=["amount_usd","country"], color_discrete_map={"Alert":RED,"Other":GREY},
+        hover_name="payment_id", hover_data=["amount_usd","country"], color_discrete_map={"Alert":HOT,"Other":DIM},
         labels=dict(hour="Hour", dest_share="Destination familiarity", times_usual="x usual amount"))
     fig.update_traces(marker_size=3)
     show(fig, 600)
@@ -210,5 +243,5 @@ else:
         cust = q.iloc[ev.selection.rows[0]].customer_id
         h = data[data.customer_id == cust]
         show(px.scatter(h, x="initiated_at", y="amount_usd", color=h.is_flagged.astype(bool), log_y=True,
-             color_discrete_map={True:RED, False:BLUE}, title=f"{cust}: payment history, alerts in red")
+             color_discrete_map={True:HOT, False:INK}, title=f"{cust}: payment history, alerts in orange")
              .update_layout(showlegend=False))
