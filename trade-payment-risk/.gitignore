@@ -1,0 +1,4 @@
+data/
+powerbi/data/
+__pycache__/
+.env

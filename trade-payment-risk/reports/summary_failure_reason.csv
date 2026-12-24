@@ -1,0 +1,7 @@
+failure_reason,count
+Invalid beneficiary details,498
+Insufficient funds,202
+Compliance / sanctions screening hold rejected,200
+Cut-off / technical error,123
+Intermediary bank rejection,65
+Document discrepancy,38

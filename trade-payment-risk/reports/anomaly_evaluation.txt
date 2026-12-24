@@ -1,0 +1,9 @@
+Flagged 1000 | injected 770 | correctly flagged 382
+Precision 38.2% | Recall 49.6%
+Recall by type (%):
+anomaly_type
+amount_spike        36.4
+off_hours_large     62.5
+rapid_repeat        65.8
+unusual_corridor    43.5
+Simple amount-rule baseline: precision 28.1% | recall 36.5%

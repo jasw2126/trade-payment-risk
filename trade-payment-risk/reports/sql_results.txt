@@ -1,0 +1,74 @@
+1. Headline KPIs
+ payments | value_usd_bn | failure_pct | delay_pct 
+----------+--------------+-------------+-----------
+    50000 |         5.37 |        2.25 |     14.47
+(1 row)
+
+2. Top 10 corridors by delay rate (min 200 completed)
+ corridor | completed | delay_pct 
+----------+-----------+-----------
+ US > TR  |       205 |     29.76
+ CN > ID  |       204 |     27.94
+ CN > MX  |       306 |     26.14
+ IN > ID  |       211 |     25.59
+ SG > BR  |       228 |     24.12
+ AE > BR  |       218 |     22.94
+ GB > MX  |       229 |     22.27
+ DE > BR  |       254 |     22.05
+ CN > ZA  |       225 |     21.78
+ IN > BR  |       337 |     21.66
+(10 rows)
+
+3. Monthly value, month-on-month change (window function)
+   month    | value_usd_m | mom_pct 
+------------+-------------+---------
+ 2026-11-01 |       252.0 |    12.2
+ 2026-10-01 |       224.6 |    -0.7
+ 2026-09-01 |       226.1 |     2.7
+ 2026-08-01 |       220.1 |   -24.0
+ 2026-07-01 |       289.7 |    22.3
+ 2026-06-01 |       236.9 |     6.3
+(6 rows)
+
+4. Largest customer per industry (ranking)
+    industry     | customer_id | value_usd_m 
+-----------------+-------------+-------------
+ Metals & Mining | CUS00851    |        67.6
+ IT Services     | CUS00794    |        33.0
+ Electronics     | CUS01400    |        30.7
+ Manufacturing   | CUS01432    |        26.9
+ Automotive      | CUS01356    |        22.0
+ Textiles        | CUS00599    |        21.3
+ Retail          | CUS00228    |        18.7
+ Energy          | CUS00705    |        16.7
+ Pharmaceuticals | CUS00416    |        16.3
+ Agriculture     | CUS00724    |        14.6
+(10 rows)
+
+5. Rapid repeats: 5+ payments, same customer and destination, within 1 hour
+ bursts 
+--------
+     20
+(1 row)
+
+6. Failure reasons with share
+                 failure_reason                 |  n  | share_pct 
+------------------------------------------------+-----+-----------
+ Invalid beneficiary details                    | 498 |      44.2
+ Insufficient funds                             | 202 |      17.9
+ Compliance / sanctions screening hold rejected | 200 |      17.8
+ Cut-off / technical error                      | 123 |      10.9
+ Intermediary bank rejection                    |  65 |       5.8
+ Document discrepancy                           |  38 |       3.4
+(6 rows)
+
+7. Processing hours percentiles by type
+      payment_type      | p50  |  p90  
+------------------------+------+-------
+ Wire Transfer          | 11.7 |  27.8
+ Supply Chain Finance   | 23.2 |  47.7
+ Open Account           | 25.9 |  54.0
+ Letter of Credit       | 79.2 | 159.4
+ Documentary Collection | 95.6 | 185.5
+(5 rows)
+

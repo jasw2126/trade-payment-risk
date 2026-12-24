@@ -1,0 +1,92 @@
+
+== destination_country ==
+                     payments  failure_pct  fail_ci_low  fail_ci_high  delay_pct  median_hours  risk_index
+destination_country                                                                                       
+NG                        688         4.65         3.08          6.22      31.10         29.24        2.11
+TR                       1276         3.92         2.85          4.98      31.57         30.37        1.96
+ZA                       1670         4.49         3.50          5.48      20.38         26.06        1.70
+BR                       2958         4.06         3.35          4.77      21.99         26.43        1.66
+MX                       2317         3.63         2.86          4.39      22.12         26.03        1.57
+ID                       1761         3.52         2.66          4.38      22.48         26.98        1.56
+AE                       3784         2.75         2.23          3.27      16.09         23.06        1.17
+HK                       2524         2.58         1.96          3.19      16.96         24.12        1.16
+IN                       5228         2.47         2.05          2.89      15.34         22.84        1.08
+CN                       4926         2.38         1.95          2.80      15.47         22.95        1.06
+GB                       4755         1.26         0.94          1.58      10.33         19.67        0.64
+JP                       3352         1.37         0.98          1.77       9.17         19.74        0.62
+SG                       4102         1.32         0.97          1.67       9.29         19.52        0.61
+DE                       4558         1.14         0.83          1.45       9.37         19.46        0.58
+US                       6101         1.25         0.97          1.52       8.86         19.66        0.58
+
+== industry ==
+                 payments  failure_pct  fail_ci_low  fail_ci_high  delay_pct  median_hours  risk_index
+industry                                                                                              
+Energy               5324         2.69         2.25          3.12      18.95         25.16        1.25
+Metals & Mining      5112         2.39         1.97          2.80      19.38         24.98        1.20
+Textiles             4202         2.45         1.98          2.92      17.74         23.40        1.16
+Agriculture          4618         2.53         2.08          2.99      16.00         23.26        1.11
+Pharmaceuticals      4765         2.27         1.84          2.69      14.58         22.76        1.01
+Manufacturing        5018         2.23         1.82          2.64      13.49         21.29        0.96
+Automotive           5054         2.12         1.72          2.51      13.08         20.86        0.92
+Electronics          5572         2.15         1.77          2.53      12.62         21.44        0.91
+IT Services          5028         1.97         1.58          2.35       9.64         19.08        0.77
+Retail               5307         1.79         1.43          2.15      10.05         19.72        0.74
+
+== payment_type ==
+                        payments  failure_pct  fail_ci_low  fail_ci_high  delay_pct  median_hours
+payment_type                                                                                     
+Documentary Collection      4420         2.33         1.89          2.78      13.50         95.92
+Letter of Credit            6039         2.37         1.98          2.75      21.42         79.79
+Open Account               12668         2.15         1.89          2.40      14.12         25.98
+Supply Chain Finance        6000         2.72         2.31          3.13       9.82         23.32
+Wire Transfer              20873         2.13         1.94          2.33      14.21         11.76
+
+== channel ==
+               payments  failure_pct  fail_ci_low  fail_ci_high  delay_pct  median_hours
+channel                                                                                 
+API                9773         2.12         1.83          2.40      14.20         21.98
+Branch             3567         2.75         2.21          3.28      14.27         22.01
+Online Portal      8923         2.34         2.03          2.66      14.57         22.28
+SWIFT             26987         2.21         2.04          2.39      14.54         22.22
+Unknown             750         2.00         1.00          3.00      15.24         21.52
+
+== intermediary_count ==
+                    payments  failure_pct  fail_ci_low  fail_ci_high  delay_pct  median_hours
+intermediary_count                                                                           
+0                      31582         1.58         1.44          1.71      10.29         20.16
+1                      13693         2.89         2.61          3.17      18.29         24.41
+2                       3726         4.43         3.77          5.09      29.26         28.76
+3                        806         5.58         4.00          7.17      40.47         35.70
+4                        193        11.40         6.92         15.88      53.80         43.67
+
+== stp_flag ==
+          payments  failure_pct  fail_ci_low  fail_ci_high  delay_pct  median_hours
+stp_flag                                                                           
+0             7421         4.46         3.99          4.93      32.67         31.68
+1            42579         1.87         1.74          2.00      11.38         20.75
+
+== manual_review ==
+               payments  failure_pct  fail_ci_low  fail_ci_high  delay_pct  median_hours
+manual_review                                                                           
+0                 47914         2.07         1.95          2.20      12.96         21.55
+1                  2086         6.33         5.28          7.37      50.77         41.84
+
+== weekend ==
+         payments  failure_pct  fail_ci_low  fail_ci_high  delay_pct  median_hours
+weekend                                                                           
+0           47818         2.25         2.12          2.39      11.71         21.06
+1            2182         2.25         1.62          2.87      74.92         51.45
+
+== after_cutoff ==
+              payments  failure_pct  fail_ci_low  fail_ci_high  delay_pct  median_hours
+after_cutoff                                                                           
+0                43920         2.28         2.14          2.42      12.23         20.02
+1                 6080         2.07         1.71          2.43      30.63         31.91
+
+ failure_reason
+Invalid beneficiary details                       498
+Insufficient funds                                202
+Compliance / sanctions screening hold rejected    200
+Cut-off / technical error                         123
+Intermediary bank rejection                        65
+Document discrepancy                               38

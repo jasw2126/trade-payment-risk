@@ -1,0 +1,6 @@
+payment_type,payments,failed,completed,delayed,value_usd,median_hours,stp_rate,failure_pct,fail_ci_low,fail_ci_high,delay_pct
+Documentary Collection,4420,103,4317,583.0,766474497.67,95.92,84.84,2.33,1.89,2.78,13.5
+Letter of Credit,6039,143,5896,1263.0,2141930698.34,79.79,85.83,2.37,1.98,2.75,21.42
+Open Account,12668,272,12396,1750.0,1046501538.41,25.98,84.85,2.15,1.89,2.4,14.12
+Supply Chain Finance,6000,163,5837,573.0,668403855.72,23.32,85.42,2.72,2.31,3.13,9.82
+Wire Transfer,20873,445,20428,2902.0,742372598.9,11.76,85.14,2.13,1.94,2.33,14.21

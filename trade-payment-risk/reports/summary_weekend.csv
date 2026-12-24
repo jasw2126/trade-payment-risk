@@ -1,0 +1,3 @@
+weekend,payments,failed,completed,delayed,value_usd,median_hours,stp_rate,failure_pct,fail_ci_low,fail_ci_high,delay_pct
+0,47818,1077,46741,5473.0,5133103399.54,21.06,85.17,2.25,2.12,2.39,11.71
+1,2182,49,2133,1598.0,232579789.5,51.45,84.83,2.25,1.62,2.87,74.92
