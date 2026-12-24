@@ -1,10 +1,8 @@
 [theme]
-base="light"
-primaryColor="#0F5C6E"
-backgroundColor="#F5F7FA"
-secondaryBackgroundColor="#FFFFFF"
+base="dark"
+primaryColor="#FF4D2E"
+backgroundColor="#0B0B0C"
+secondaryBackgroundColor="#161618"
+textColor="#ECEAE4"
 [theme.sidebar]
-backgroundColor="#0B2545"
-secondaryBackgroundColor="#13315C"
-textColor="#FFFFFF"
-primaryColor="#5BC0BE"
+backgroundColor="#111113"
